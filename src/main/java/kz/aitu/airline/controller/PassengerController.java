@@ -3,6 +3,7 @@ package kz.aitu.airline.controller;
 import kz.aitu.airline.model.Passenger;
 import kz.aitu.airline.repository.PassengerRepository;
 import org.springframework.web.bind.annotation.*;
+import jakarta.validation.Valid;
 
 import java.util.List;
 
@@ -22,7 +23,12 @@ public class PassengerController {
     }
 
     @PostMapping
-    public Passenger createPassenger(@RequestBody Passenger passenger) {
+    public Passenger createPassenger(@Valid @RequestBody Passenger passenger) {
+
+        if (passenger.getFirstName() == null || passenger.getFirstName().isBlank()) {
+            throw new RuntimeException("FIRST NAME EMPTY");
+        }
+
         return passengerRepository.save(passenger);
     }
 }
